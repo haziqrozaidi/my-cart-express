@@ -1,15 +1,16 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
+const { Op } = require('sequelize'); // Import Sequelize operators directly
 
 // Register a new user
 exports.register = async (req, res) => {
   try {
     const { username, email, password } = req.body;
     
-    // Check if user already exists
+    // Check if user already exists - using Op directly
     const existingUser = await User.findOne({
       where: {
-        [User.sequelize.Op.or]: [
+        [Op.or]: [
           { email },
           { username }
         ]
@@ -67,7 +68,7 @@ exports.login = async (req, res) => {
     // Create a JWT token
     const token = jwt.sign(
       { id: user.id, role: user.role },
-      process.env.JWT_SECRET,
+      process.env.JWT_SECRET || 'your-secret-key', // Fallback secret for development
       { expiresIn: '1h' }
     );
     
