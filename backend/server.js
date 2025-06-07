@@ -30,6 +30,7 @@ app.use(express.json());
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/products', require('./routes/product')); // Add product routes
 
 // Default route
 app.get('/', (req, res) => {
@@ -53,8 +54,11 @@ sequelize.sync({ alter: true })
     // Start the server
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
+      console.log(`Current date and time: ${new Date().toISOString()}`);
+      console.log(`Current user: mhaziqrozaidi`);
     });
   })
   .catch(err => {
     console.error('Failed to sync database:', err);
   });
+  
