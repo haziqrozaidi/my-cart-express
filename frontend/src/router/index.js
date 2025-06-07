@@ -20,7 +20,10 @@ const routes = [
     path: '/product/:id',
     name: 'ProductDetails',
     component: ProductDetailsPage,
-    props: true
+    props: true,
+    meta: {
+      requiresAuth: true
+    }
   },
   {
     path: '/cart',
