@@ -5,6 +5,9 @@ const cors = require('cors');
 // Database
 const sequelize = require('./config/database');
 
+// Import models and associations
+require('./models/associations');
+
 // Load environment variables
 dotenv.config();
 
