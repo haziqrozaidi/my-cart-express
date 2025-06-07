@@ -1,29 +1,18 @@
 <template>
-  <div class="flex flex-col min-h-screen">
-    <Header />
-
-    <main class="flex-grow">
+  <Toast />
+  <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <NavBar />
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <router-view />
     </main>
-
-    <Footer />
-
-    <Toast position='bottom-right' />
   </div>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'
-import Header from './components/Header.vue'
-import Footer from './components/Footer.vue'
+import { useAuthStore } from './stores/auth'
+import NavBar from './components/NavBar.vue'
 import Toast from 'primevue/toast'
 
-// Redirect to home on initial load if needed
-const router = useRouter()
-if (window.location.pathname === '/') {
-  router.push('/home')
-}
+// Initialize auth store
+const authStore = useAuthStore()
 </script>
-
-<style>
-</style>
