@@ -48,7 +48,7 @@
         />
         
         <div class="text-center mt-4 text-sm text-gray-600 dark:text-gray-400">
-          <p>Don't have an account? <a href="#" @click.prevent class="text-blue-600 dark:text-blue-400 hover:underline">Register</a></p>
+          <p>Don't have an account? <router-link to="/register" class="text-blue-600 dark:text-blue-400 hover:underline">Register</router-link></p>
         </div>
       </form>
     </div>

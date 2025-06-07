@@ -44,6 +44,15 @@
                 label="Login" 
                 icon="pi pi-sign-in" 
                 @click="$router.push('/login')" 
+                severity="secondary"
+                size="small"
+                text
+                class="px-3 py-1"
+              />
+              <Button 
+                label="Register" 
+                icon="pi pi-user-plus" 
+                @click="$router.push('/register')" 
                 severity="primary"
                 size="small"
                 class="px-3 py-1"

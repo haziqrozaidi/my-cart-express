@@ -3,6 +3,7 @@ import HomePage from '../views/HomePage.vue'
 import ProductDetailsPage from '../views/ProductDetailsPage.vue'
 import CartPage from '../views/CartPage.vue'
 import LoginPage from '../views/LoginPage.vue'
+import RegisterPage from '../views/RegisterPage.vue'
 import { useAuthStore } from '../stores/auth'
 
 const routes = [
@@ -33,6 +34,14 @@ const routes = [
     path: '/login',
     name: 'Login',
     component: LoginPage,
+    meta: {
+      guest: true
+    }
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: RegisterPage,
     meta: {
       guest: true
     }
