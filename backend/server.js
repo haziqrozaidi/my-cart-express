@@ -1,12 +1,11 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
+const { securityHeaders } = require('./middleware/security');
+const rateLimit = require('express-rate-limit');
 
 // Database
 const sequelize = require('./config/database');
-
-// Import models and associations
-require('./models/associations');
 
 // Load environment variables
 dotenv.config();
@@ -14,13 +13,23 @@ dotenv.config();
 // Initialize express app
 const app = express();
 
+// Apply security headers
+app.use(securityHeaders);
+
+// Apply rate limiting to prevent brute force attacks
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // Limit each IP to 100 requests per windowMs
+  message: 'Too many requests from this IP, please try again later'
+});
+app.use('/api/', apiLimiter);
+
 // Middleware
 app.use(cors());
 app.use(express.json());
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/products', require('./routes/product'));
 
 // Default route
 app.get('/', (req, res) => {
